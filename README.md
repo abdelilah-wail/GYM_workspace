@@ -27,23 +27,7 @@ Whether it's managing member subscriptions, processing point-of-sale (POS) trans
 * **Sales Staff** handling fitness supplements, water, and merchandise.
 * **Fitness Entrepreneurs** seeking deep insights and comprehensive PDF/Excel reports.
 
----
 
-## 📸 Interactive Workspaces
-
-> *Note: Placeholders for actual application screenshots.*
-
-<div align="center">
-  <img src="https://via.placeholder.com/800x400/0f172a/38bdf8?text=Dashboard+Overview" alt="Dashboard" width="800" style="border-radius: 8px; margin-bottom: 20px;" />
-  <br>
-  <img src="https://via.placeholder.com/390x250/0f172a/38bdf8?text=Member+Management" alt="Members" width="390" style="border-radius: 8px; margin-right: 15px;" />
-  <img src="https://via.placeholder.com/390x250/0f172a/38bdf8?text=POS+Checkout" alt="POS" width="390" style="border-radius: 8px;" />
-  <br><br>
-  <img src="https://via.placeholder.com/390x250/0f172a/38bdf8?text=Inventory+Tracking" alt="Inventory" width="390" style="border-radius: 8px; margin-right: 15px;" />
-  <img src="https://via.placeholder.com/390x250/0f172a/38bdf8?text=Revenue+Analytics" alt="Analytics" width="390" style="border-radius: 8px;" />
-</div>
-
----
 
 ## ✨ Key Features & Modules
 
