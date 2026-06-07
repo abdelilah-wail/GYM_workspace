@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+   GYMFLOW PRO — Design Tokens
+   Light + Dark color systems, radii, glass, shadows, motion.
+   Theme is switched via the [data-theme] attribute on <html>.
+   ========================================================================= */
+
+:root,
+[data-theme="light"] {
+  /* Surfaces */
+  --bg: #ffffff;
+  --bg-2: #f7f7f8;
+  --card: #ffffff;
+  --card-2: #fbfbfc;
+  --elevated: #ffffff;
+
+  /* Lines */
+  --border: #eaeaea;
+  --border-strong: #dcdce0;
+
+  /* Text */
+  --text: #111111;
+  --text-2: #6b7280;
+  --text-3: #9aa1ad;
+
+  /* Brand / accent */
+  --accent: #0f172a;
+  --accent-2: #1e293b;
+  --accent-contrast: #ffffff;
+
+  /* Semantic */
+  --success: #16a34a;
+  --success-bg: rgba(22, 163, 74, 0.1);
+  --warning: #f59e0b;
+  --warning-bg: rgba(245, 158, 11, 0.12);
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.1);
+  --info: #2563eb;
+  --info-bg: rgba(37, 99, 235, 0.1);
+
+  /* Chart palette */
+  --c1: #0f172a;
+  --c2: #2563eb;
+  --c3: #16a34a;
+  --c4: #f59e0b;
+  --c5: #8b5cf6;
+  --c6: #ec4899;
+
+  /* Glass */
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-blur: 18px;
+
+  /* Rings */
+  --ring: rgba(15, 23, 42, 0.16);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.12), 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] {
+  /* Surfaces */
+  --bg: #090909;
+  --bg-2: #111111;
+  --card: #151515;
+  --card-2: #1a1a1a;
+  --elevated: #1c1c1c;
+
+  /* Lines */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Text */
+  --text: #ffffff;
+  --text-2: #a1a1aa;
+  --text-3: #6b6b73;
+
+  /* Brand / accent */
+  --accent: #ffffff;
+  --accent-2: #e4e4e7;
+  --accent-contrast: #0a0a0a;
+
+  /* Semantic */
+  --success: #22c55e;
+  --success-bg: rgba(34, 197, 94, 0.14);
+  --warning: #f59e0b;
+  --warning-bg: rgba(245, 158, 11, 0.16);
+  --danger: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --info: #3b82f6;
+  --info-bg: rgba(59, 130, 246, 0.16);
+
+  /* Chart palette */
+  --c1: #ffffff;
+  --c2: #3b82f6;
+  --c3: #22c55e;
+  --c4: #f59e0b;
+  --c5: #a78bfa;
+  --c6: #f472b6;
+
+  /* Glass */
+  --glass: rgba(20, 20, 20, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 20px;
+
+  /* Rings */
+  --ring: rgba(255, 255, 255, 0.22);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.6);
+}
+
+/* Shared radius scale */
+:root {
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-2xl: 28px;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter,
+      "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+      color 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  /* Premium scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--text-3);
+    background-clip: content-box;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ring);
+    border-radius: 8px;
+  }
+}
+
+@layer utilities {
+  /* Frosted glass surface */
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+    border: 1px solid var(--glass-border);
+  }
+
+  .surface {
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  .hairline {
+    border: 1px solid var(--border);
+  }
+
+  /* Typography helpers */
+  .display {
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    font-weight: 600;
+  }
+  .text-gradient {
+    background: linear-gradient(135deg, var(--text), var(--text-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
